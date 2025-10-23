@@ -1,0 +1,39 @@
+﻿@model RepairRequestApp.Models.RepairRequest
+
+<h2>Форма обртаной связи</h2>
+<form asp-action="Index" method="post">
+    <div class="mb-3">
+        <label>Имя</label><br/>
+        <input asp-for="Name"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Телефон</label><br/>
+        <input asp-for="Phone" class="form-control" placeholder="+90 535 683 01 93"/>
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label>Тип устройсвта</label><br/>
+        <input asp-for="Type"/>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ProblemDescription">Опишите свою проблему</label>
+        <input asp-for="ProblemDescription" />
+        <span asp-validation-for="ProblemDescription" class="text-danger"></span>
+    </div>
+    <br/>
+    <button type="submit">Отправить</button>
+</form>
+
+<form asp-action="Search" method="get">
+    <input type="name" name="name" placeholder="Write the name"/>
+    <input type="type" name="type" placeholder="Write the type of devise" />
+    <button type="submit">Search</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:green">@ViewBag.Message</p>
+    <a class="btn btn-primary" asp-controller="RepairRequest" asp-action="List">Посмотерть все заявки</a>
+}

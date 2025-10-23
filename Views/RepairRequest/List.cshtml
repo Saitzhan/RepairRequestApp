@@ -1,0 +1,38 @@
+﻿@model IEnumerable<RepairRequestApp.Models.RepairRequest>
+<h2>Все заявки</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Имя</th>
+        <th>Телефон</th>
+        <th>Тип</th>
+        <th>Проблема</th>
+    </tr>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Phone</td>
+            <td>@item.Type</td>
+            <td>@item.ProblemDescription</td>
+            <td>
+                <a class="btn btn-danger btn-sm" asp-controller="RepairRequest" asp-action="Delete" asp-route-id="@item.Id">Удалить</a>
+                <a class="btn btn-warning btn-sm" asp-controller="RepairRequest" asp-action="Edit" asp-route-id="@item.Id">Редактировать</a>
+            </td>
+        </tr>
+    }
+    <form asp-action="List" method="get">
+        <input type="text" name="searString" placeholder="Поиск..." class="form-control"/>
+        <button type="submit" class="btn btn-primary mt-2">Найти</button>
+    </form>
+    <form asp-action="List" method="get">
+        <input  type="text" name="searchString"  placeholder="Поиск..." class="form-control"/>
+
+        <select name="deviceType" class="form-select mt-2">
+            <option value ="">Все устройства</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Iphone">Iphone</option>
+            <option value="Xiaomi">Xiaomi</option>
+        </select>
+        <button type="submit" class="btn btn-primary mt-2">Применить</button>
+    </form>
+</table>

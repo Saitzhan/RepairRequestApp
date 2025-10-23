@@ -1,0 +1,25 @@
+﻿@model RepairRequestApp.Models.RepairRequest;
+
+<h2>Форма редактирования</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id"/>
+
+    <div>
+        <label>Имя</label><br />
+        <input asp-for="Name"/>
+    </div>
+    <div>
+        <label>Телефон</label><br />
+        <input asp-for="Phone" />
+    </div>
+    <div>
+        <label>Тип</label><br />
+        <input asp-for="Type" />
+    </div>
+    <div>
+        <label>Опишите свою проблему</label>
+        <input asp-for="ProblemDescription"/>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-success">Сохранить</button>
+</form>

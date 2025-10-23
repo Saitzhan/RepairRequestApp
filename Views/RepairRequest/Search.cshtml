@@ -1,0 +1,20 @@
+﻿@model List<RepairRequestApp.Models.RepairRequest>
+
+<h2>Результаты поиска</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Имя</th>
+            <th>Тип устройства</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach( var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Type</td>
+            </tr>
+        }
+    </tbody>
+</table>
